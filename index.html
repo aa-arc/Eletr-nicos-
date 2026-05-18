@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium TechHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #000000; /* Preto absoluto para contraste OLED */
+            --panel-bg: rgba(10, 11, 16, 0.75);
+            --accent-blue: #00d9ff; 
+            --accent-laser: #00f0ff;
+            --text-primary: #ffffff;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ANIMAÇÃO DE FUNDO: Luz ambiente pulsante que dá vida ao fundo escuro */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: 15%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.06) 0%, transparent 70%);
+            animation: ambientGlow 8s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes ambientGlow {
+            0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+            50% { transform: scale(1.2) translate(10px, -20px); opacity: 1; }
+        }
+
+        /* Container Principal Estilo Monólito */
+        .card-wrapper {
+            width: 100%;
+            max-width: 385px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 48px 24px 32px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Avatar Minimalista Maciço */
+        .brand-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .brand-avatar i {
+            font-size: 22px;
+            color: var(--text-primary);
+        }
+
+        header h1 {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle span {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Lista de Conexões */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Efeito de Vidro Flutuante com borda lapidada */
+        .row-link {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.00) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 20px 18px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .row-link:hover, .row-link:active {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+        }
+
+        /* Linha com destaque sutil de tecnologia ativa no Suporte */
+        .row-link.glow-priority {
+            border-color: rgba(0, 217, 255, 0.15);
+        }
+        .row-link.glow-priority:hover {
+            border-color: rgba(0, 217, 255, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.06);
+        }
+
+        .row-link i.icon-left {
+            font-size: 18px;
+            width: 40px;
+            color: var(--text-primary);
+        }
+
+        /* CONTAINER DO SMARTPHONE ANIMAÇÃO CIENTÍFICA */
+        .phone-anim-container {
+            width: 40px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .phone-svg {
+            width: 22px;
+            height: 32px;
+            overflow: hidden;
+        }
+
+        .phone-body {
+            fill: none;
+            stroke: var(--accent-blue);
+            stroke-width: 1.8;
+            stroke-linejoin: round;
+        }
+
+        .phone-notch {
+            fill: none;
+            stroke: var(--accent-blue);
+            stroke-width: 1.5;
+        }
+
+        .phone-crack-group {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.85); 
+            stroke-width: 1.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform-origin: 11px 16px;
+            animation: crackTimeline 4.5s infinite ease-in-out;
+        }
+
+        .laser-line {
+            fill: none;
+            stroke: var(--accent-laser);
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 3px var(--accent-laser));
+            animation: laserTimeline 4.5s infinite cubic-bezier(0.42, 0, 0.58, 1);
+        }
+
+        @keyframes crackTimeline {
+            0%, 9.9% { opacity: 0; transform: scale(0.3); }          
+            10% { opacity: 1; transform: scale(1); }                 
+            10%, 52% { opacity: 1; transform: scale(1); }            
+            52%, 100% { opacity: 0; transform: scale(1); }           
+        }
+
+        @keyframes laserTimeline {
+            0%, 50% { x1: 4; y1: 31; x2: 18; y2: 31; opacity: 0; }   
+            52% { opacity: 1; }                                      
+            54%, 70% { x1: 4; y1: 3; x2: 18; y2: 3; opacity: 1; }    
+            72%, 100% { opacity: 0; x1: 4; y1: 3; x2: 18; y2: 3; }   
+        }
+
+        .link-details {
+            flex: 1;
+            padding-left: 2px;
+        }
+
+        .link-details h2 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+
+        .link-details p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .row-link i.icon-right {
+            font-size: 10px;
+            color: var(--text-muted);
+            opacity: 0.3;
+            transition: all 0.25s ease;
+        }
+
+        .row-link:hover i.icon-right {
+            transform: translateX(3px);
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+
+        /* Rodapé Assinatura aa-arc */
+        footer {
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-wrapper">
+        
+        <header>
+            <div class="brand-avatar">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h1>Nome da Loja</h1>
+            <div class="subtitle">
+                Celulares & Acessórios<br>
+                <span>Assistência Técnica Especializada</span>
+            </div>
+        </header>
+
+        <div class="links-container">
+            
+            <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20assist%C3%AAncia%20t%C3%A9cnica." target="_blank" class="row-link glow-priority">
+                <div class="phone-anim-container">
+                    <svg class="phone-svg" viewBox="0 0 22 34">
+                        <rect class="phone-body" x="2" y="2" width="18" height="30" rx="3.5" />
+                        <line class="phone-notch" x1="9" y1="5" x2="13" y2="5" />
+                        <g class="phone-crack-group">
+                            <path d="M 11,15 L 5,11 M 11,15 L 17,12 M 11,15 L 8,22 M 11,15 L 15,20 M 15,20 L 18,24 M 8,22 L 5,25 M 17,12 L 14,8" />
+                            <circle cx="11" cy="15" r="0.6" fill="white" />
+                        </g>
+                        <line class="laser-line" x1="3" y1="31" x2="19" y2="31" />
+                    </svg>
+                </div>
+                <div class="link-details">
+                    <h2>Suporte & Manutenção</h2>
+                    <p>Faça seu orçamento de reparo especializado</p>
+                </div>
+                <i class="fa-solid fa-chevron-right icon-right"></i>
+            </a>
+
+            <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20iPhones%20dispon%C3%ADveis%20em%20estoque." target="_blank" class="row-link">
+                <i class="fa-solid fa-store icon-left"></i>
+                <div class="link-details">
+                    <h2>Aparelhos & Acessórios</h2>
+                    <p>Fale com um consultor e confira a disponibilidade</p>
+                </div>
+                <i class="fa-solid fa-chevron-right icon-right"></i>
+            </a>
+
+            <a href="https://www.instagram.com/_arcannjo/" target="_blank" class="row-link">
+                <i class="fa-brands fa-instagram icon-left"></i>
+                <div class="link-details">
+                    <h2>Instagram Oficial</h2>
+                    <p>Acompanhe nosso ecossistema e novidades diárias</p>
+                </div>
+                <i class="fa-solid fa-chevron-right icon-right"></i>
+            </a>
+
+            <a href="https://www.google.com/maps/place/Cais+Paz+e+Amor/@-10.8219366,-42.7355262,17z/data=!3m1!4b1!4m6!3m5!1s0x76593a0a55e412d:0xcae122609f5f17b5!8m2!3d-10.8219419!4d-42.7329513!16s%2Fg%2F11j3w62052?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="row-link">
+                <i class="fa-solid fa-location-dot icon-left"></i>
+                <div class="link-details">
+                    <h2>Como Chegar</h2>
+                    <p>Veja nossa localização no Google Maps</p>
+                </div>
+                <i class="fa-solid fa-chevron-right icon-right"></i>
+            </a>
+
+        </div>
+
+        <footer>
+            by <a href="#">aa-arc</a>
+        </footer>
+    </div>
+
+</body>
+</html>
