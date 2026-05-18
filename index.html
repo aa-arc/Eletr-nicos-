@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium TechHub</title>
+    <title>Premium LinkHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
@@ -11,12 +11,11 @@
     
     <style>
         :root {
-            --bg-main: #000000; /* Preto absoluto para contraste OLED */
-            --panel-bg: rgba(10, 11, 16, 0.75);
-            --accent-blue: #00d9ff; 
-            --accent-laser: #00f0ff;
-            --text-primary: #ffffff;
-            --text-muted: #64748b;
+            --bg-main: #000000; /* Preto OLED Absoluto */
+            --panel-bg: #090a0f; /* Cinza Profundo */
+            --tech-pure-white: #ffffff; /* Luz e Laser */
+            --text-muted: #64748b; /* Cinza Fosco para subtextos */
+            --btn-bg: #121318; /* Botões escuros estilo chassi do iPhone */
         }
 
         * {
@@ -29,7 +28,7 @@
 
         body {
             background-color: var(--bg-main);
-            color: var(--text-primary);
+            color: var(--tech-pure-white);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -39,84 +38,80 @@
             position: relative;
         }
 
-        /* ANIMAÇÃO DE FUNDO: Luz ambiente pulsante que dá vida ao fundo escuro */
+        /* BRILHO TRASEIRO: Aura de luz branca atrás do painel */
         body::before {
             content: '';
             position: absolute;
-            width: 300px;
-            height: 300px;
-            top: 15%;
-            background: radial-gradient(circle, rgba(0, 217, 255, 0.06) 0%, transparent 70%);
-            animation: ambientGlow 8s infinite ease-in-out;
+            width: 360px;
+            height: 360px;
+            top: 20%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 65%);
             pointer-events: none;
             z-index: 0;
         }
 
-        @keyframes ambientGlow {
-            0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.8; }
-            50% { transform: scale(1.2) translate(10px, -20px); opacity: 1; }
-        }
-
-        /* Container Principal Estilo Monólito */
+        /* Monólito de Interface */
         .card-wrapper {
             width: 100%;
             max-width: 385px;
             background: var(--panel-bg);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 32px;
-            padding: 48px 24px 32px;
-            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            padding: 52px 24px 32px;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.95),
+                0 0 30px rgba(255, 255, 255, 0.02),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
             position: relative;
             z-index: 1;
         }
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 42px;
         }
 
-        /* Avatar Minimalista Maciço */
+        /* Emblema Central em Metal */
         .brand-avatar {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            width: 60px;
+            height: 60px;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 0 auto 22px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin: 0 auto 24px;
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.15);
         }
 
         .brand-avatar i {
-            font-size: 22px;
-            color: var(--text-primary);
+            font-size: 20px;
+            color: var(--tech-pure-white);
         }
 
         header h1 {
-            font-size: 23px;
+            font-size: 24px;
             font-weight: 700;
             letter-spacing: -0.04em;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
         }
 
         .subtitle {
             font-size: 12px;
             color: var(--text-muted);
-            font-weight: 400;
+            font-weight: 500;
             line-height: 1.6;
             letter-spacing: 0.02em;
         }
 
         .subtitle span {
-            color: #ffffff;
+            color: var(--tech-pure-white);
             font-weight: 600;
         }
 
-        /* Lista de Conexões */
+        /* Hub de Links */
         .links-container {
             display: flex;
             flex-direction: column;
@@ -124,153 +119,180 @@
             margin-bottom: 24px;
         }
 
-        /* Efeito de Vidro Flutuante com borda lapidada */
+        /* Botões Estilo Chassi Metálico de iPhone */
         .row-link {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.00) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 18px;
-            padding: 20px 18px;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 20px;
+            padding: 22px 20px;
             display: flex;
             align-items: center;
             text-decoration: none;
-            color: var(--text-primary);
+            color: var(--tech-pure-white);
             position: relative;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
         }
 
         .row-link:hover, .row-link:active {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255, 0.12);
+            background: #181a22;
+            border-color: rgba(255, 255, 255, 0.4);
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.7), 0 0 20px rgba(255,255,255,0.05);
         }
 
-        /* Linha com destaque sutil de tecnologia ativa no Suporte */
-        .row-link.glow-priority {
-            border-color: rgba(0, 217, 255, 0.15);
-        }
-        .row-link.glow-priority:hover {
-            border-color: rgba(0, 217, 255, 0.4);
-            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.06);
-        }
-
-        .row-link i.icon-left {
-            font-size: 18px;
-            width: 40px;
-            color: var(--text-primary);
-        }
-
-        /* CONTAINER DO SMARTPHONE ANIMAÇÃO CIENTÍFICA */
-        .phone-anim-container {
-            width: 40px;
-            height: 34px;
+        /* ALINHAMENTO DOS ÍCONES DA ESQUERDA */
+        .tech-icon-wrapper {
+            width: 42px;
             display: flex;
             align-items: center;
             justify-content: flex-start;
         }
 
-        .phone-svg {
-            width: 22px;
+        /* Ícones Padrão em Branco Puro */
+        .tech-icon-wrapper i.icon-left {
+            font-size: 18px;
+            color: var(--tech-pure-white);
+        }
+
+        /* Customização Cromática do Instagram (Gradiente Oficial) */
+        .tech-icon-wrapper i.fa-instagram {
+            font-size: 20px;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 2px rgba(214, 36, 159, 0.3));
+        }
+
+        /* Customização Cromática do GPS (Vermelho Pin Maps) */
+        .tech-icon-wrapper i.fa-location-dot {
+            font-size: 20px;
+            color: #ea4335 !important;
+            filter: drop-shadow(0 0 4px rgba(234, 67, 53, 0.4));
+        }
+
+        /* CONTAINER DAS ANIMAÇÕES VETORIAIS (Botões 1 e 2) */
+        .tech-anim-container {
+            width: 42px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
+
+        .tech-svg {
+            width: 24px;
             height: 32px;
             overflow: hidden;
         }
 
-        .phone-body {
-            fill: none;
-            stroke: var(--accent-blue);
-            stroke-width: 1.8;
-            stroke-linejoin: round;
-        }
-
-        .phone-notch {
-            fill: none;
-            stroke: var(--accent-blue);
-            stroke-width: 1.5;
-        }
-
+        /* --- ANIMAÇÃO 1: CELULAR REPARANDO (LASER) --- */
+        .phone-body { fill: none; stroke: #ffffff; stroke-width: 2.2; stroke-linejoin: round; }
+        .phone-notch { fill: none; stroke: #ffffff; stroke-width: 1.5; }
         .phone-crack-group {
-            fill: none;
-            stroke: rgba(255, 255, 255, 0.85); 
-            stroke-width: 1.1;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transform-origin: 11px 16px;
-            animation: crackTimeline 4.5s infinite ease-in-out;
+            fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+            transform-origin: 11px 16px; animation: crackTimeline 4.5s infinite ease-in-out;
+        }
+        .laser-line {
+            fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round;
+            filter: drop-shadow(0 0 5px #ffffff); animation: laserTimeline 4.5s infinite cubic-bezier(0.42, 0, 0.58, 1);
+        }
+        @keyframes crackTimeline {
+            0%, 9.9% { opacity: 0; transform: scale(0.6); } 10%, 52% { opacity: 1; transform: scale(1); } 52%, 100% { opacity: 0; }
+        }
+        @keyframes laserTimeline {
+            0%, 50% { x1: 2; y1: 31; x2: 20; y2: 31; opacity: 0; } 52% { opacity: 1; }
+            54%, 70% { x1: 2; y1: 3; x2: 20; y2: 3; opacity: 1; } 72%, 100% { opacity: 0; x1: 2; y1: 3; x2: 20; y2: 3; }
         }
 
-        .laser-line {
+        /* --- ANIMAÇÃO 2: VITRINE DE PRODUTOS ROTATIVOS --- */
+        .catalog-item {
+            position: absolute;
+            width: 24px;
+            height: 32px;
             fill: none;
-            stroke: var(--accent-laser);
+            stroke: #ffffff;
             stroke-width: 2;
             stroke-linecap: round;
-            filter: drop-shadow(0 0 3px var(--accent-laser));
-            animation: laserTimeline 4.5s infinite cubic-bezier(0.42, 0, 0.58, 1);
+            stroke-linejoin: round;
+            opacity: 0;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,0.3));
+            animation: productRotator 14s infinite ease-in-out;
         }
 
-        @keyframes crackTimeline {
-            0%, 9.9% { opacity: 0; transform: scale(0.3); }          
-            10% { opacity: 1; transform: scale(1); }                 
-            10%, 52% { opacity: 1; transform: scale(1); }            
-            52%, 100% { opacity: 0; transform: scale(1); }           
+        .item-jbl       { animation-delay: 0s; }
+        .item-airpods   { animation-delay: 2s; }
+        .item-headphone { animation-delay: 4s; }
+        .item-charger   { animation-delay: 6s; }
+        .item-cable     { animation-delay: 8s; }
+        .item-phone     { animation-delay: 10s; }
+        .item-watch     { animation-delay: 12s; }
+
+        @keyframes productRotator {
+            0% { opacity: 0; transform: scale(0.7) translateY(4px); }
+            4% { opacity: 1; transform: scale(1) translateY(0); }   
+            14.28% { opacity: 1; transform: scale(1) translateY(0); } 
+            18.28% { opacity: 0; transform: scale(0.7) translateY(-4px); } 
+            100% { opacity: 0; }
         }
 
-        @keyframes laserTimeline {
-            0%, 50% { x1: 4; y1: 31; x2: 18; y2: 31; opacity: 0; }   
-            52% { opacity: 1; }                                      
-            54%, 70% { x1: 4; y1: 3; x2: 18; y2: 3; opacity: 1; }    
-            72%, 100% { opacity: 0; x1: 4; y1: 3; x2: 18; y2: 3; }   
+        .watch-pulse {
+            stroke-dasharray: 20;
+            animation: pulseWave 1s linear infinite;
+        }
+        @keyframes pulseWave {
+            to { stroke-dashoffset: -20; }
         }
 
         .link-details {
             flex: 1;
             padding-left: 2px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .link-details h2 {
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             margin-bottom: 4px;
             letter-spacing: -0.01em;
+            line-height: 1.2;
         }
 
         .link-details p {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
+            line-height: 1.3;
         }
 
         .row-link i.icon-right {
-            font-size: 10px;
-            color: var(--text-muted);
-            opacity: 0.3;
+            font-size: 11px;
+            color: #ffffff;
+            opacity: 0.6;
             transition: all 0.25s ease;
         }
 
         .row-link:hover i.icon-right {
-            transform: translateX(3px);
-            color: var(--text-primary);
-            opacity: 0.8;
+            transform: translateX(4px);
+            opacity: 1;
         }
 
         /* Rodapé Assinatura aa-arc */
         footer {
             text-align: center;
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.25);
-            letter-spacing: 0.08em;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            margin-top: 16px;
+            margin-top: 20px;
         }
 
         footer a {
-            color: rgba(255, 255, 255, 0.5);
+            color: var(--tech-pure-white);
             text-decoration: none;
             font-weight: 600;
-            transition: color 0.2s;
-        }
-
-        footer a:hover {
-            color: var(--text-primary);
         }
     </style>
 </head>
@@ -291,16 +313,16 @@
 
         <div class="links-container">
             
-            <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20assist%C3%AAncia%20t%C3%A9cnica." target="_blank" class="row-link glow-priority">
-                <div class="phone-anim-container">
-                    <svg class="phone-svg" viewBox="0 0 22 34">
-                        <rect class="phone-body" x="2" y="2" width="18" height="30" rx="3.5" />
+            <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20assist%C3%AAncia%20t%C3%A9cnica." target="_blank" class="row-link">
+                <div class="tech-anim-container">
+                    <svg class="tech-svg" viewBox="0 0 22 34">
+                        <rect class="phone-body" x="2" y="2" width="18" height="30" rx="4" />
                         <line class="phone-notch" x1="9" y1="5" x2="13" y2="5" />
                         <g class="phone-crack-group">
                             <path d="M 11,15 L 5,11 M 11,15 L 17,12 M 11,15 L 8,22 M 11,15 L 15,20 M 15,20 L 18,24 M 8,22 L 5,25 M 17,12 L 14,8" />
-                            <circle cx="11" cy="15" r="0.6" fill="white" />
+                            <circle cx="11" cy="15" r="0.5" fill="white" />
                         </g>
-                        <line class="laser-line" x1="3" y1="31" x2="19" y2="31" />
+                        <line class="laser-line" x1="2" y1="31" x2="20" y2="31" />
                     </svg>
                 </div>
                 <div class="link-details">
@@ -311,7 +333,52 @@
             </a>
 
             <a href="https://wa.me/5574988017089?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20os%20iPhones%20dispon%C3%ADveis%20em%20estoque." target="_blank" class="row-link">
-                <i class="fa-solid fa-store icon-left"></i>
+                <div class="tech-anim-container">
+                    
+                    <svg class="catalog-item item-jbl" viewBox="0 0 24 32">
+                        <rect x="4" y="6" width="16" height="20" rx="5" />
+                        <line x1="8" y1="11" x2="16" y2="11" stroke-width="1.5" />
+                        <line x1="8" y1="16" x2="16" y2="16" stroke-width="1.5" />
+                        <line x1="8" y1="21" x2="16" y2="21" stroke-width="1.5" />
+                    </svg>
+
+                    <svg class="catalog-item item-airpods" viewBox="0 0 24 32">
+                        <path d="M6,10 C6,7 9,7 9,10 L9,22" />
+                        <ellipse cx="6.5" cy="10" rx="2" ry="3" fill="none" />
+                        <path d="M18,10 C18,7 15,7 15,10 L15,22" stroke-width="2" />
+                        <ellipse cx="17.5" cy="10" rx="2" ry="3" fill="none" />
+                    </svg>
+
+                    <svg class="catalog-item item-headphone" viewBox="0 0 24 32">
+                        <path d="M 4,18 A 8,8 0 0,1 20,18" stroke-width="2.2" />
+                        <rect x="2" y="16" width="3" height="7" rx="1.5" />
+                        <rect x="19" y="16" width="3" height="7" rx="1.5" />
+                    </svg>
+
+                    <svg class="catalog-item item-charger" viewBox="0 0 24 32">
+                        <rect x="6" y="10" width="12" height="14" rx="3" />
+                        <line x1="10" y1="6" x2="10" y2="10" stroke-width="1.8" />
+                        <line x1="14" y1="6" x2="14" y2="10" stroke-width="1.8" />
+                    </svg>
+
+                    <svg class="catalog-item item-cable" viewBox="0 0 24 32">
+                        <rect x="9" y="6" width="6" height="10" rx="1" />
+                        <line x1="12" y1="6" x2="12" y2="11" stroke-width="1" />
+                        <path d="M12,16 C12,24 16,22 16,26" stroke-width="1.8" />
+                    </svg>
+
+                    <svg class="catalog-item item-phone" viewBox="0 0 24 32">
+                        <rect x="5" y="4" width="14" height="24" rx="3" />
+                        <circle cx="12" cy="6" r="0.8" fill="white" />
+                    </svg>
+
+                    <svg class="catalog-item item-watch" viewBox="0 0 24 32">
+                        <path d="M7,6 L17,6 L15,10 L9,10 Z M7,26 L17,26 L15,22 L9,22 Z" stroke-width="1.5" />
+                        <rect x="6" y="10" width="12" height="12" rx="3" />
+                        <path class="watch-pulse" d="M8,16 L10,16 L11,13 L13,19 L14,16 L16,16" stroke-width="1.2" />
+                    </svg>
+
+                </div>
                 <div class="link-details">
                     <h2>Aparelhos & Acessórios</h2>
                     <p>Fale com um consultor e confira a disponibilidade</p>
@@ -320,7 +387,9 @@
             </a>
 
             <a href="https://www.instagram.com/_arcannjo/" target="_blank" class="row-link">
-                <i class="fa-brands fa-instagram icon-left"></i>
+                <div class="tech-icon-wrapper">
+                    <i class="fa-brands fa-instagram icon-left"></i>
+                </div>
                 <div class="link-details">
                     <h2>Instagram Oficial</h2>
                     <p>Acompanhe nosso ecossistema e novidades diárias</p>
@@ -328,8 +397,10 @@
                 <i class="fa-solid fa-chevron-right icon-right"></i>
             </a>
 
-            <a href="https://www.google.com/maps/place/Cais+Paz+e+Amor/@-10.8219366,-42.7355262,17z/data=!3m1!4b1!4m6!3m5!1s0x76593a0a55e412d:0xcae122609f5f17b5!8m2!3d-10.8219419!4d-42.7329513!16s%2Fg%2F11j3w62052?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="row-link">
-                <i class="fa-solid fa-location-dot icon-left"></i>
+            <a href="https://maps.google.com" target="_blank" class="row-link">
+                <div class="tech-icon-wrapper">
+                    <i class="fa-solid fa-location-dot icon-left"></i>
+                </div>
                 <div class="link-details">
                     <h2>Como Chegar</h2>
                     <p>Veja nossa localização no Google Maps</p>
